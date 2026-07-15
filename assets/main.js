@@ -241,3 +241,39 @@ document.querySelectorAll('.about-visual').forEach(c => attachTilt(c, 4));
     mql.addListener(handleMqlChange); // Safari < 14 fallback
   }
 })();
+
+// =========================================================
+// MOBILE MENU (hamburger + slide-in panel)
+// =========================================================
+(function () {
+  const navToggle = document.getElementById('navToggle');
+  const panel = document.getElementById('mobileMenuPanel');
+  const overlay = document.getElementById('mobileMenuOverlay');
+  if (!navToggle || !panel || !overlay) return;
+
+  function openMenu() {
+    navToggle.classList.add('open');
+    navToggle.setAttribute('aria-expanded', 'true');
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  navToggle.addEventListener('click', () => {
+    panel.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  overlay.addEventListener('click', closeMenu);
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980) closeMenu();
+  }, { passive: true });
+})();
